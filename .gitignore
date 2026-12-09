@@ -3,6 +3,6 @@ node_modules/
 dist/
 
 # Ignore environment secrets and logs
-.notes
-.env
+*.notes
+*.env
 *.log
