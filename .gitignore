@@ -3,6 +3,10 @@ node_modules/
 dist/
 
 # Ignore environment secrets and logs
-*.notes
+.notes
 *.env
 *.log
+
+# Ignore IDE and OS-specific files
+.idea/
+.DS_Store
