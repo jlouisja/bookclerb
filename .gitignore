@@ -6,6 +6,7 @@ dist/
 .notes
 *.env
 *.log
+dev_dump/
 
 # Ignore IDE and OS-specific files
 .idea/
