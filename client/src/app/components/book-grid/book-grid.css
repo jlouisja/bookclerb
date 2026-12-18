@@ -1,0 +1,79 @@
+.grid {
+	display: grid;
+	width: 100%;
+	grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
+
+	gap: 1.5rem;
+}
+.book {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 1rem;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	cursor: pointer;
+	font: inherit;
+	text-align: center;
+	transition:
+		box-shadow 0.15s,
+		transform 0.15s;
+}
+.book:hover,
+.book:focus-visible {
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+	transform: translateY(-2px);
+}
+img,
+.no-cover {
+	width: 100%;
+	max-width: 180px;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #edf2f7;
+}
+.no-cover {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #718096;
+}
+.book-title {
+	grid-area: book-title;
+	text-align: center;
+}
+.book-month {
+	grid-area: book-month;
+	text-align: center;
+}
+.cover {
+	grid-area: cover;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.month {
+	margin-top: 0.5rem;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #dd6b20;
+	font-weight: 600;
+}
+.title {
+	font-weight: 700;
+}
+.author {
+	color: #4a5568;
+	font-size: 0.9rem;
+}
+.status {
+	text-align: center;
+	color: #4a5568;
+}
+.error {
+	color: #c53030;
+}

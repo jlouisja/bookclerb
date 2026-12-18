@@ -1,1 +1,81 @@
 /* You can add global styles to this file, and also import other style files */
+/* body {
+	margin: 0;
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		sans-serif;
+	background: #f4f6f8;
+	color: #1a202c;
+}
+.container {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 0 1.5rem 3rem;
+} */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap');
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'Poppins', sans-serif;
+	background-color: aliceblue;
+}
+.container {
+	max-width: 80%;
+	margin: 30px auto;
+	overflow: auto;
+	min-height: 300px;
+	border: 1px solid steelblue;
+	padding: 30px;
+	border-radius: 5px;
+	/* background-color: beige; */
+}
+
+@media (max-width: 760px) {
+	.book-container {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
+		grid-template-rows: repeat(auto-fit, minmax(3, 1fr));
+		gap: 10px 10px;
+		grid-template-areas:
+			'book book book '
+			'book book book'
+			'book book book '
+			'book book book ';
+	}
+	.book {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(3, 1fr));
+		grid-template-rows: 0.4fr 2fr 0.6fr;
+		gap: 5px 5px;
+		padding: 5px;
+		max-height: 25%;
+		grid-template-areas:
+			'book-title book-title book-title'
+			'cover cover cover'
+			'book-month book-month book-month';
+		grid-area: book;
+	}
+	.book-title {
+		grid-area: book-title;
+		/* text-align: center; */
+		font-size: 0.5rem;
+	}
+	.book-month {
+		grid-area: book-month;
+		/* text-align: center; */
+		font-size: small;
+	}
+	.cover {
+		grid-area: cover;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+}

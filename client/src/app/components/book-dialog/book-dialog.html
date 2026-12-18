@@ -1,0 +1,67 @@
+<div class="backdrop" (click)="close()">
+	<div
+		class="card"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Book details"
+		(click)="$event.stopPropagation()"
+	>
+		<button type="button" class="close" aria-label="Close" (click)="close()">
+			×
+		</button>
+
+		@if (loading()) {
+		<p class="status">Loading…</p>
+		} @else if (error() || !book()) {
+		<p class="status error">Couldn't load this book.</p>
+		} @else { @let b = book()!;
+		<div class="layout">
+			@if (b.coverImageUrl) {
+			<img [src]="b.coverImageUrl" [alt]="b.title + ' cover'" />
+			}
+			<div class="info">
+				<h2>{{ b.title }}</h2>
+				<p class="by">by {{ b.author }}</p>
+				<p class="meta">
+					Read {{ monthName(b.monthRead) }} {{ b.yearRead }} @if (b.genre) { ·
+					{{ b.genre }} } @if (b.pages) { · {{ b.pages }} pages } @if
+					(b.yearPublished) { · Published {{ b.yearPublished }} }
+				</p>
+				<div class="ratings">
+					<div>
+						<span class="label">Chosen by</span
+						><strong>{{ b.chosenBy || '—' }}</strong>
+					</div>
+					<div>
+						<span class="label">Goodreads</span
+						><strong>{{ b.goodreadsRating ?? '—' }}</strong>
+					</div>
+					<div>
+						<span class="label">Club rating</span
+						><strong>{{ b.clubRating ?? '—' }}</strong>
+					</div>
+				</div>
+				@if (b.description) {
+				<p>{{ b.description }}</p>
+				}
+			</div>
+		</div>
+
+		<dl class="author-info">
+			<dt>Gender</dt>
+			<dd>{{ b.authorGender || '—' }}</dd>
+			<dt>Nationality</dt>
+			<dd>{{ b.authorNationality || '—' }}</dd>
+			<dt>Race</dt>
+			<dd>{{ b.authorRace || '—' }}</dd>
+			<dt>Author preference</dt>
+			<dd>{{ b.authorPreference ? 'Yes' : 'No' }}</dd>
+		</dl>
+
+		@if (b.clubNotes) {
+		<div class="notes">
+			<span class="label">Club notes</span> {{ b.clubNotes }}
+		</div>
+		} }
+	</div>
+</div>

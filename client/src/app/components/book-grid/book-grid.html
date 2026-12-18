@@ -1,0 +1,30 @@
+<h1>Books read in {{ year() }}</h1>
+
+@if (loading()) {
+<p class="status">Loading…</p>
+} @else if (error()) {
+<p class="status error">Couldn't load books. Is the API running?</p>
+} @else if (books().length === 0) {
+<p class="status">No books recorded for {{ year() }}.</p>
+} @else {
+<div class="grid">
+	@for (book of books(); track book._id) {
+	<button type="button" class="item" (click)="selectedId.set(book._id)">
+		@if (book.coverImageUrl) {
+		<img
+			[src]="book.coverImageUrl"
+			[alt]="book.title + ' cover'"
+			loading="lazy"
+		/>
+		} @else {
+		<div class="no-cover">No cover</div>
+		}
+		<span class="month">{{ month(book.monthRead) }}</span>
+		<span class="title">{{ book.title }}</span>
+		<span class="author">{{ book.author }}</span>
+	</button>
+	}
+</div>
+} @if (selectedId(); as id) {
+<app-book-dialog [bookId]="id" (closed)="selectedId.set(null)" />
+}
