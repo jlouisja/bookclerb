@@ -1,4 +1,4 @@
-<h1>Books read in {{ year() }}</h1>
+<h1>Reading Time {{ year() }} Books</h1>
 
 @if (loading()) {
 <p class="status">Loading…</p>
@@ -9,7 +9,7 @@
 } @else {
 <div class="grid">
 	@for (book of books(); track book._id) {
-	<button type="button" class="item" (click)="selectedId.set(book._id)">
+	<button type="button" class="book" (click)="selectedId.set(book._id)">
 		@if (book.coverImageUrl) {
 		<img
 			[src]="book.coverImageUrl"
