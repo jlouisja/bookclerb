@@ -3,6 +3,9 @@
 import Book from '../src/models/bookModel.js';
 import mongoose from 'mongoose';
 
+const CURRENTLY_READING_URL =
+	'https://api.piratereads.com/?128904851/currently-reading';
+
 // get all books
 export const getBooks = async (req, res, next) => {
 	try {
@@ -46,6 +49,23 @@ export const getBookById = async (req, res, next) => {
 		const book = await Book.findById(req.params.id);
 		if (!book) return res.status(404).json({ error: 'Book not found' });
 		res.json(book);
+	} catch (err) {
+		next(err);
+	}
+};
+
+// get currently reading books from piratereads
+export const getCurrentlyReading = async (req, res, next) => {
+	try {
+		const response = await fetch(CURRENTLY_READING_URL);
+		if (!response.ok) {
+			return res
+				.status(500)
+				.json({ error: 'Failed to fetch currently reading books' });
+		}
+		const result = await response.json();
+		res.json(result.books);
+		console.log(result.books);
 	} catch (err) {
 		next(err);
 	}

@@ -5,7 +5,7 @@ import mongoose from 'mongoose';
 const bookSchema = new mongoose.Schema(
 	{
 		memberId: { type: Number, required: true },
-		book_title: { type: String, required: true },
+		title: { type: String, required: true },
 		genre: { type: String, required: true },
 		description: { type: String },
 		book_author: { type: String, required: true },

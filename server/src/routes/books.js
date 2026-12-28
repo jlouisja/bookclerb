@@ -4,6 +4,7 @@ import {
 	getBooks,
 	getBooksByYear,
 	getBookById,
+	getCurrentlyReading,
 } from '../../controllers/bookController.js';
 
 // const getBooks = require('../../controllers/bookController.js');
@@ -20,5 +21,8 @@ router.get('/years', getBooksByYear);
 
 // get books by id
 router.get('/:id', getBookById);
+
+// get currently reading books
+router.get('/currently-reading', getCurrentlyReading);
 
 export default router;

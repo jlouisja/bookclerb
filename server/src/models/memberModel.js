@@ -1,17 +1,9 @@
 import mongoose from 'mongoose';
 
+// member schema
 const memberSchema = mongoose.Schema({
-	id: {
-		type: Number,
-		required: true,
-	},
-	name: {
-		type: String,
-		required: true,
-	},
-	goodreadsUrl: {
-		type: String,
-	},
+	name: { type: String, required: true },
+	goodreadsUrl: { type: String },
 });
 
 export default mongoose.model('Member', memberSchema);

@@ -2,6 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import books from '../src/routes/books.js';
+import members from '../src/routes/members.js';
+import ratings from '../src/routes/ratings.js';
 import mongoose from 'mongoose';
 import logger from '../middleware/logger.js';
 import errorHandler from '../middleware/error.js';
@@ -15,11 +17,14 @@ const MONGODB_URI =
 	process.env.MONGODB_URI || 'mongodb://localhost:27017/bookclerb';
 
 app.use(cors());
+app.use(express.json());
 
 app.use(logger);
 
 // routes
 app.use('/api/books', books);
+app.use('/api/members', members);
+app.use('/api/ratings', ratings);
 
 // db connection
 mongoose
