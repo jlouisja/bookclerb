@@ -15,7 +15,6 @@ const bookSchema = new mongoose.Schema(
 		authorRace: String,
 		authorPreference: { type: Boolean, default: false },
 		publisher: { type: String },
-		pages: { type: String },
 		image_url: {
 			type: String,
 		},
