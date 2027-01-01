@@ -1,14 +1,19 @@
 //const mongoose = require('mongoose');
 import mongoose from 'mongoose';
+
 // book schema
 
 const bookSchema = new mongoose.Schema(
 	{
-		memberId: { type: Number, required: true },
+		memberId: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: 'Member',
+			required: true,
+		},
 		title: { type: String, required: true },
 		genre: { type: String, required: true },
 		description: { type: String },
-		book_author: { type: String, required: true },
+		author: { type: String, required: true },
 		isbn: { type: Number },
 		authorGender: String,
 		authorNationality: String,

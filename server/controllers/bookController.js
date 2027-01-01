@@ -17,11 +17,13 @@ export const getBooks = async (req, res, next) => {
 			}
 			filter.yearRead = year;
 		}
-		const books = await Book.find(filter).sort({
-			yearRead: 1,
-			monthRead: 1,
-			title: 1,
-		});
+		const books = await Book.find(filter)
+			.sort({
+				yearRead: 1,
+				monthRead: 1,
+				title: 1,
+			})
+			.populate('memberId', 'name');
 		res.json(books);
 	} catch (err) {
 		next(err);
@@ -46,7 +48,10 @@ export const getBookById = async (req, res, next) => {
 		if (!mongoose.isValidObjectId(req.params.id)) {
 			return res.status(400).json({ error: 'Invalid book id' });
 		}
-		const book = await Book.findById(req.params.id);
+		const book = await Book.findById(req.params.id).populate(
+			'memberId',
+			'name'
+		);
 		if (!book) return res.status(404).json({ error: 'Book not found' });
 		res.json(book);
 	} catch (err) {

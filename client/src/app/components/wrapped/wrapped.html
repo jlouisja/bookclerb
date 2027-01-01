@@ -1,0 +1,137 @@
+@if (showWrapped()) {
+<!-- Wrapped content goes here -->
+@if (loading()) {
+<p class="status">Loading...</p>
+} @else if (error() === 'empty') {
+<p class="status">No books found for this year.</p>
+} @else if (error() === 'failed') {
+<p class="status">Failed to load wrapped content.</p>
+} @else if(currentSlide(); as slide ){
+<section
+	class="story"
+	[attr.data-stat]="slide.kind === 'stat' ? slide.stat.id : slide.kind"
+>
+	<div class="progress">
+		@for (s of slides(); track $index) {
+		<button
+			type="button"
+			[class.done]="$index <= index()"
+			[attr.aria-label]="'go to slide ' + ($index + 1)"
+			class="seg"
+			(click)="go($index)"
+		></button>
+		}
+	</div>
+	<div class="slide" [attr.key]="index()">
+		@switch (slide.kind) { @case ('intro') {
+		<h2 class="kicker">READING TIME</h2>
+		<h1 class="huge">{{ year ()}}</h1>
+		<p class="lead">
+			{{ wrapped()!.bookCount}} books read together this year! Let's look back.
+		</p>
+		} @case ('outro') {
+		<h1 class="huge">That's a wrap!</h1>
+		<p class="lead">Here's to the {{ year() + 1 }} picks!</p>
+		} @case ('stat') { @switch (slide.stat.id) { @case ('ratingSummary') { @let
+		r = rating(slide.stat)?.data;
+		<h2 class="kicker">Highest Rated</h2>
+		@for (b of r?.highest; track b.bookId){
+		<div class="book-card">
+			@if (b.image_url) {
+			<img src="{{ b.image_url }}" alt="{{ b.title }}" />
+			}
+			<div>
+				<p class="big-number">{{ b.average }}</p>
+				<p class="book-title">{{ b.title }}</p>
+				<p class="muted">{{ b.author }} pages</p>
+			</div>
+		</div>
+		}
+		<h2 class="kicker">Lowest Rated</h2>
+		@for (b of r?.lowest; track b.bookId){
+		<div class="book-card small">
+			@if (b.image_url) {
+			<img src="{{ b.image_url }}" alt="{{ b.title }}" />
+			}
+			<div>
+				<p class="big-number">{{ b.average }}</p>
+				<p class="book-title">{{ b.title }}</p>
+				<p class="muted">{{ b.author }} pages</p>
+			</div>
+		</div>
+		} } @case ('topAuthor') { @let a = author(slide.stat)?.data;
+		<h2 class="kicker">Most Read Authors</h2>
+		@for (auth of a?.authors; track auth.name) {
+		<h1 class="huge">{{ auth.name }}</h1>
+		<p class="lead">{{ auth.count }}</p>
+		}
+		<div class="covers">
+			@for (book of a?.books; track book.title) {
+			<img src="{{ book.image_url }}" alt="{{ book.title }}" />
+			}
+		</div>
+		} @case ('topGenre') { @let g = genre(slide.stat)?.data!;
+		<h2 class="kicker">Top Genres</h2>
+		<h1 class="huge">{{ g.top.map(t => t.name).join(' & ')}}</h1>
+		<div class="bars">
+			@for (row of g.breakdown; track row.name) {
+			<div class="bar-row">
+				<span>{{ row.name }}</span>
+				<div class="bar">
+					<div class="fill" [style.width.%]="row.percent"></div>
+				</div>
+				<span>{{ row.count}}</span>
+			</div>
+			}
+		</div>
+		} @case ('authorGender') { @let g = gender(slide.stat);
+		<h2 class="kicker">Who We Read</h2>
+		<svg
+			viewBox="0 0 36 36"
+			class="donut"
+			role="img"
+			[attr.aria-label]="g.data.female + ' female and ' + g.data.male + ' male authors'"
+		>
+			<circle class="ring male" cx="18" cy="18" r="15"></circle>
+			<circle
+				class="ring female"
+				cx="18"
+				cy="18"
+				r="15"
+				[attr.stroke-dasharray]="donutFemale(g)"
+			></circle>
+		</svg>
+		<p class="lead">
+			{{ g.data.female }} female -- {{ g.data.male }} male authors
+		</p>
+		} @case ('pageCount') { @let p = pages(slide.stat)?.data!;
+		<h2 class="kicker">oh how the turns page....</h2>
+		<h1 class="huge">{{p.totalPages}}</h1>
+		<p class="lead">about {{ p.averagePages }} pages read</p>
+		<p class="muted">
+			Shortest Read: {{ p.smallest[0].title }}({{p.smallest[0].pages}})
+		</p>
+		<p class="muted">
+			Longest Read: {{ p.largest[0].title }}({{p.largest[0].pages}})
+		</p>
+		} @default {
+		<h2 class="kicker"><{{ slide.stat.title }}></h2>
+		<pre class="muted">{{ slide.stat | json }}</pre>
+		} } } }
+	</div>
+	<button
+		class="nav prev"
+		type="button"
+		(click)="prev()"
+		[disabled]="isFirstSlide()"
+	></button>
+	<button
+		class="nav next"
+		type="button"
+		(click)="next()"
+		[disabled]="isLastSlide()"
+	></button>
+</section>
+} }@else if (!showWrapped()) {
+<!-- Wrapped content is not available yet -->
+}

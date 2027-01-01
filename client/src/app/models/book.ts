@@ -16,6 +16,5 @@ export interface Book {
 	goodreadsRating?: number;
 	clubRating?: number;
 	clubNotes?: string;
-	memberId?: number;
-	chosenBy?: string;
+	memberId?: { _id: string; name: string };
 }

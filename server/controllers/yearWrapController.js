@@ -15,6 +15,7 @@ export const getYearWrap = async (req, res, next) => {
 		}
 		const books = await Book.find({ yearRead: year })
 			.sort({ monthRead: 1 })
+			.populate('memberId', 'name')
 			.lean();
 
 		if (books.length === 0) {

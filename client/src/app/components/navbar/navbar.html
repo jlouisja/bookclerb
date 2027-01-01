@@ -1,5 +1,8 @@
 <nav class="nav" aria-label="Year navigation">
 	<a class="brand" routerLink="/">📚 Book Clerb</a>
+	<a [routerLink]="['wrapped', selectedYear()]" class="wrapped"
+		>✨ wrapped ✨</a
+	>
 	<label class="year-picker">
 		<!-- <span>Year</span> -->
 		<select [value]="selectedYear()" (change)="onYearChange($event)">

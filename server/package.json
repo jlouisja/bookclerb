@@ -8,7 +8,9 @@
 	"main": "src/server.js",
 	"scripts": {
 		"start": "node src/server.js",
-		"dev": "node --watch src/server.js"
+		"dev": "node --watch src/server.js",
+		"seed": "node scripts/seed.js",
+		"migrate:book-members": "node scripts/migrateBookMemberIds.js"
 	},
 	"dependencies": {
 		"cors": "^2.8.6",
