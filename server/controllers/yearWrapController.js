@@ -24,10 +24,16 @@ export const getYearWrap = async (req, res, next) => {
 		const ratingDocs = await Rating.find({
 			bookId: { $in: books.map((b) => b._id) },
 		}).lean();
-		// bookId -> memberId mapping
-		const ratingsByBook = new Map(
-			ratingDocs.map((r) => [String(r.bookId), r.ratings])
-		);
+		// console.log(ratingDocs);
+
+		// bookId -> {memberId: rating} mapping
+		const ratingsByBook = new Map();
+		for (const r of ratingDocs) {
+			const key = String(r.bookId);
+			if (!ratingsByBook.has(key)) ratingsByBook.set(key, {});
+			ratingsByBook.get(key)[String(r.memberId)] = r.rating;
+		}
+		console.log(ratingsByBook);
 		const ctx = { year, books, ratingsByBook };
 		res.status(200).json({
 			year,
